@@ -902,32 +902,23 @@ dependencies = [
 name = "equities"
 version = "0.1.0"
 dependencies = [
- "chrono",
- "regex",
- "serde",
- "uniffi",
-]
-
-[[package]]
-name = "equities-api"
-version = "0.1.0"
-dependencies = [
  "axum",
  "bytes",
  "chrono",
- "equities",
  "jsonwebtoken",
  "pbjson",
  "pbjson-build",
  "prost",
  "prost-build",
  "protox",
+ "regex",
  "reqwest",
  "serde",
  "serde_json",
  "tiingo",
  "tokio",
  "tokio-postgres",
+ "uniffi",
 ]
 
 [[package]]

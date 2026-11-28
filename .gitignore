@@ -7,8 +7,10 @@ target
 /fred/cache/*
 !/fred/cache/GS10.csv
 /mops/cache/
-/equities/tiingo/cache/
+/tiingo/cache/
 # Logs and stamps the nightly jobs write.
 *.log
 log.*
-/equities/nightly/pushed.*
+/nightly/pushed.*
+# The API's log.
+/api.log
