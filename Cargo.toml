@@ -1,0 +1,21 @@
+[workspace]
+resolver = "3"
+members = [
+    # The accounting: items, reported values, the Statements interface,
+    # derivations, valuation, the company modules. Pure: no IO.
+    "equities",
+    # The sources: each fetches, caches, and reads its own format into
+    # equities' items (edgar, edinet, mops), or serves a series (fred, tiingo).
+    "edgar", "edinet", "mops", "fred", "equities/tiingo",
+    # The portfolio, read-only, through Plaid.
+    "plaid",
+    # The data layer and the batch jobs (Postgres), the service (the API),
+    # and backtests.
+    "equities/store", "equities/api", "equities/backtest",
+]
+
+# Optimize dependencies in dev/test builds (calamine, scraper, regex parse
+# whole filings in tests and examples). Workspace crates stay at opt-level
+# 0, so incremental builds remain fast.
+[profile.dev.package."*"]
+opt-level = 3
