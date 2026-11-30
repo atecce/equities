@@ -4,7 +4,7 @@
 //! reported (Postgres's `fact_first`); the lenders are issuers without a
 //! listing, loaded with `store-equities CIK38009 CIK804269`.
 //!
-//!     cargo run --release -p backtest --example captives [-- R]     # R defaults to 0.09
+//!     cargo run --release -p store --example captives [-- R]     # R defaults to 0.09
 //!
 //! For each: ROE, assets per dollar of equity, debt per dollar of equity,
 //! and residual income's persistence ω (next year's residual income on

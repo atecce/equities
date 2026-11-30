@@ -2,7 +2,7 @@
 //! Berkshire was Apple, and whether Berkshire's price moved with Apple's as
 //! much as that share says it should (brk/README.md, "Retained earnings").
 //!
-//!     cargo run --release -p backtest --example brk_apple
+//!     cargo run --release -p store --example brk_apple
 //!
 //! 1. Each fiscal year from 2016, net income, dividends and buybacks
 //!    (XBRL, in Postgres): what was paid out and what kept.

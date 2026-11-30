@@ -18,7 +18,7 @@
 //! - stocks: SPY's dividend-adjusted closes (the tiingo cache), total
 //!   return.
 //!
-//!     cargo run --release -p backtest --example housing
+//!     cargo run --release -p store --example housing
 
 use std::error::Error;
 

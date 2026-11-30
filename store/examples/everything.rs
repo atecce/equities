@@ -8,7 +8,7 @@
 //! equities; and housing over the long-term government yield (ltrate), the
 //! nearest the data has to a mortgage rate.
 //!
-//!     cargo run --release -p backtest --example everything [FROM]   # 1870
+//!     cargo run --release -p store --example everything [FROM]   # 1870
 
 use std::collections::BTreeMap;
 use std::error::Error;

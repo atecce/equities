@@ -11,7 +11,7 @@
 //! apartments included; values: the typical home), so the yield is a
 //! comparison across metros and over time more than an exact return.
 //!
-//!     cargo run --release -p backtest --example metros [N]   # N largest, 50
+//!     cargo run --release -p store --example metros [N]   # N largest, 50
 
 use std::collections::HashMap;
 use std::error::Error;

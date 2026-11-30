@@ -1,7 +1,7 @@
 //! Fama (1965) and Fama & Blume (1966), again: the Dow 30's daily prices,
 //! tested for a random walk and traded with Alexander's filter rules.
 //!
-//!     cargo run --release -p backtest --example fama [-- FROM TO]
+//!     cargo run --release -p store --example fama [-- FROM TO]
 //!
 //! Dates as YYYY-MM-DD; default, all the prices in the tiingo cache (from
 //! 1990). The tickers are dow/all.txt: today's Dow, so this has the
@@ -24,7 +24,7 @@ fn main() -> Result<(), Box<dyn Error>> {
     let tickers: Vec<&str> = list.lines().filter(|l| !l.starts_with('#')).flat_map(|l| l.split_whitespace()).collect();
     let cache = tiingo::Cache::new(tiingo::Cache::default_dir());
     let stocks: Vec<Prices> = tickers.iter()
-        .filter_map(|t| Prices::load(&cache, t, from, to).map_err(|e| eprintln!("{}: {}", t, e)).ok())
+        .filter_map(|t| cache.adjusted_closes(t).map(|c| Prices::new(t, c, from, to)).map_err(|e| eprintln!("{}: {}", t, e)).ok())
         .filter(|p| p.adjusted.len() > 250)
         .collect();
     let first = stocks.iter().filter_map(|s| s.dates.first()).min().unwrap();

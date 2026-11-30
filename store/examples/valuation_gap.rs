@@ -6,7 +6,7 @@
 //! returns). The cheapest fifth (model far above market) less the dearest,
 //! held a month, against the Fama-French five factors and momentum.
 //!
-//!     cargo run --release -p backtest --example valuation_gap [-- MODEL]   # default fitted_both
+//!     cargo run --release -p store --example valuation_gap [-- MODEL]   # default fitted_both
 //!
 //! The companies are those store-valuation values: today's S&P 500 and the
 //! rest with market values, survivors all.
@@ -49,6 +49,6 @@ fn main() -> Result<(), Box<dyn Error>> {
     }
     println!("{}: {} company-months with next month's return ({} without a Stooq price)", model, matched, missing);
     let factors = french::factors()?;
-    factor_test(&format!("Cheapest fifth by {} less the dearest, held a month:", model), &by_month, &factors);
+    println!("\n{}\n{}", &format!("Cheapest fifth by {} less the dearest, held a month:", model), factor_test(&by_month, &factors));
     Ok(())
 }

@@ -14,7 +14,7 @@
 //! Twelve-month returns overlap month to month, so the t-statistics use one
 //! cross-section a year (December's): independent observations.
 //!
-//!     cargo run --release -p backtest --example model_premium
+//!     cargo run --release -p store --example model_premium
 
 use std::collections::{BTreeMap, HashMap};
 use std::error::Error;
@@ -190,8 +190,8 @@ fn main() -> Result<(), Box<dyn Error>> {
             }
         }
     }
-    factor_test("3a. Across companies, by the premium, against the Fama-French factors and momentum:", &monthly_across, &factors);
-    factor_test("3b. Within each company, by its premium against its own past 36 months:", &monthly_within, &factors);
+    println!("\n{}\n{}", "3a. Across companies, by the premium, against the Fama-French factors and momentum:", factor_test(&monthly_across, &factors));
+    println!("\n{}\n{}", "3b. Within each company, by its premium against its own past 36 months:", factor_test(&monthly_within, &factors));
     Ok(())
 }
 

@@ -1,8 +1,8 @@
 //! A stock's returns over eras of its history (CEOs, say), against a
 //! benchmark where the benchmark has prices:
 //!
-//!     cargo run --release -p backtest --example eras -- TICKER BENCH DATE=LABEL ...
-//!     cargo run --release -p backtest --example eras -- AAPL SPY \
+//!     cargo run --release -p store --example eras -- TICKER BENCH DATE=LABEL ...
+//!     cargo run --release -p store --example eras -- AAPL SPY \
 //!         1980-12-12="IPO" 1985-09-17="Jobs resigns" ...
 //!
 //! Each era runs from its date to the next one's (the last to the latest
@@ -30,8 +30,8 @@ fn main() -> Result<(), Box<dyn Error>> {
     eras.sort();
 
     let cache = tiingo::Cache::new(tiingo::Cache::default_dir());
-    let stock = Prices::load(&cache, &ticker, None, None)?;
-    let index = Prices::load(&cache, &bench, None, None).ok();
+    let stock = Prices::new(&ticker, cache.adjusted_closes(&ticker)?, None, None);
+    let index = cache.adjusted_closes(&bench).ok().map(|c| Prices::new(&bench, c, None, None));
     let last = *stock.dates.last().ok_or("no prices")?;
     println!("{} from {} to {}; benchmark {}{}\n", ticker, stock.dates[0], last, bench,
         index.as_ref().map(|i| format!(" from {}", i.dates[0])).unwrap_or(" (no prices)".into()));
